@@ -1,0 +1,19 @@
+--- a/apsw/tests/fork_checker.py
++++ b/apsw/tests/fork_checker.py
+@@ -18,6 +18,16 @@
+ 
+     def install(self):
+         gc.collect(2)
++        # MIGRATION-WORKAROUND: under the unittest runner this file runs in
++        # its own process at the end of the suite, so no connections are
++        # outstanding here.  When run under pytest all test files share one
++        # interpreter, and pytest retains references to objects created by
++        # earlier tests (closures, fixture namespaces), so apsw.connections()
++        # can legitimately be non-empty.  Close the leftovers explicitly
++        # (same cleanup pattern testManyConnections uses below) instead of
++        # asserting - the fork checker still gets its clean start.
++        while conns := apsw.connections():
++            conns[0].close()
+         assert not apsw.connections()
+         apsw.shutdown()
+         apsw.fork_checker()

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "resources": {
+    "upstream": {
+      "type": "archive",
+      "url": "https://codeload.github.com/aio-libs/aiohttp/tar.gz/refs/tags/v3.13.1",
+      "sha256": "d33e6a8d27d3088d01c59e5b070c6cdc988ac064fccc3dd32f77a9f46ea9f610"
+    }
+  },
+  "prepare": [
+    {
+      "action": "overlay",
+      "resource": "upstream",
+      "target": "source",
+      "destination": ".",
+      "strip_components": 1,
+      "include": [
+        ".cherry_picker.toml",
+        ".codecov.yml",
+        ".coveragerc",
+        ".editorconfig",
+        ".gitattributes",
+        ".github/CODEOWNERS",
+        ".github/ISSUE_TEMPLATE.md",
+        ".github/ISSUE_TEMPLATE/feature_request.md",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".github/codeql.yml",
+        ".github/config.yml",
+        ".github/dependabot.yml",
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/ci-cd.yml",
+        ".github/workflows/codeql.yml",
+        ".github/workflows/labels.yml",
+        ".github/workflows/stale.yml",
+        ".gitignore",
+        ".gitmodules",
+        ".mypy.ini",
+        ".pip-tools.toml",
+        ".pre-commit-config.yaml",
+        ".pyup.yml",
+        ".readthedocs.yml",
+        "CHANGES/.TEMPLATE.rst",
+        "CHANGES/.gitignore",
+        "CHANGES/README.rst",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.rst"
+      ]
+    }
+  ]
+}

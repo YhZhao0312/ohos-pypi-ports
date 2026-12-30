@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "package",
+  "name": "orjson",
+  "category": "dev-test",
+  "category_source": "manual",
+  "topics": [
+    "serialization"
+  ],
+  "role": [
+    "library"
+  ],
+  "interface": [
+    "library"
+  ],
+  "languages": [
+    "rust",
+    "c",
+    "python"
+  ],
+  "taxonomy_version": 1,
+  "notes": "上游提供 JSON 编解码库，归入开发与测试下的序列化主题。",
+  "upstream": {
+    "registry_url": "https://pypi.org/project/orjson/",
+    "homepage": null,
+    "source_repo": "https://github.com/ijl/orjson",
+    "summary": "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy",
+    "license": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: Apache Software License",
+      "License :: OSI Approved :: MIT License",
+      "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+      "Operating System :: MacOS",
+      "Operating System :: Microsoft :: Windows",
+      "Operating System :: POSIX :: Linux",
+      "Programming Language :: Python",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15",
+      "Programming Language :: Python :: Implementation :: CPython",
+      "Programming Language :: Rust",
+      "Typing :: Typed"
+    ],
+    "harvested_at": "2026-12-29T00:55:29Z"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "port",
+  "name": "arc4",
+  "version": "0.5.0",
+  "platform_tag": "ohos_aarch64",
+  "provides": [
+    "arc4"
+  ],
+  "source": {
+    "type": "sdist",
+    "url": "https://files.pythonhosted.org/packages/b6/f0/881da69973abadac6848d27a0bf070b107ed5547ddbd1b092c30ab4c8b7c/arc4-0.5.0.tar.gz",
+    "sha256": "259d4e505766639b7245d7199f3b4e72134d7adf20196820ffd3015954d85955"
+  },
+  "release_date": "2026-04-05",
+  "patches": [],
+  "requirements": {
+    "build": [
+      "setuptools>=40.8.0",
+      "wheel"
+    ],
+    "host": [],
+    "run": []
+  },
+  "test": {
+    "commands": [
+      "python tests/test_arc4.py"
+    ]
+  },
+  "migration": {
+    "from_repo": "ohos-pc-tpc-python/arc4",
+    "legacy_status": "built",
+    "legacy_path": "build/manifest.yaml",
+    "migrated_at": "2026-12-29"
+  },
+  "ecosystem": {
+    "name": "python",
+    "backend": "setuptools",
+    "abi": "cp"
+  },
+  "notes": "历史来源：https://gitcode.com/ohos-pc-tpc-python/arc4/pull/1.diff 。旧清单的源码摘要与 PyPI 一致，未应用补丁。sdist 已含 setup.py 和 arc4.c，交叉构建不需要旧清单中补入的文档、测试或 CI 文件。功能测试取自 README.rst 的 Usage 示例。"
+}

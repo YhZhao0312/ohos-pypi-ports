@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "port",
+  "name": "aiocsv",
+  "version": "1.4.1",
+  "platform_tag": "ohos_aarch64",
+  "provides": [
+    "aiocsv",
+    "aiocsv._parser"
+  ],
+  "source": {
+    "type": "sdist",
+    "url": "https://files.pythonhosted.org/packages/9c/18/bc63651e9d716f388678d5bf58fc004dd719a623b0ca7f4f401573883a89/aiocsv-1.4.1.tar.gz",
+    "sha256": "bb663f9eabf88402ca2c325fd0df836eee7da34cf7c5476b5e6cf7d098cdebda"
+  },
+  "release_date": "2026-05-22",
+  "patches": [],
+  "requirements": {
+    "build": [
+      "setuptools>=61.0",
+      "wheel"
+    ],
+    "host": [],
+    "run": [
+      "typing_extensions"
+    ]
+  },
+  "test": {
+    "commands": [
+      "python tests/test_aiocsv.py"
+    ]
+  },
+  "migration": {
+    "from_repo": "ohos-pc-tpc-python/aiocsv",
+    "legacy_status": "built",
+    "legacy_path": "build/manifest.yaml",
+    "migrated_at": "2026-12-28"
+  },
+  "ecosystem": {
+    "name": "python",
+    "backend": "setuptools",
+    "abi": "cp"
+  },
+  "notes": "历史来源：https://gitcode.com/ohos-pc-tpc-python/aiocsv/pull/1",
+  "requires_runtime": ">=3.10"
+}

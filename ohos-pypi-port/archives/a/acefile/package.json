@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "package",
+  "name": "acefile",
+  "category": "system-cloud",
+  "category_source": "manual",
+  "topics": [
+    "files-compression"
+  ],
+  "role": [
+    "library"
+  ],
+  "interface": [
+    "library",
+    "cli"
+  ],
+  "languages": [
+    "c",
+    "python"
+  ],
+  "taxonomy_version": 1,
+  "notes": "读取和解压 ACE 归档，归入文件与压缩。",
+  "upstream": {
+    "registry_url": "https://pypi.org/project/acefile/",
+    "homepage": "https://www.roe.ch/acefile",
+    "source_repo": "https://github.com/droe/acefile",
+    "summary": "Read/test/extract ACE 1.0 and 2.0 archives in pure python.",
+    "license": "BSD-2-Clause",
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Operating System :: OS Independent",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.3",
+      "Programming Language :: Python :: 3.4",
+      "Programming Language :: Python :: 3.5",
+      "Programming Language :: Python :: 3.6",
+      "Programming Language :: Python :: 3.7",
+      "Programming Language :: Python :: 3.8",
+      "Programming Language :: Python :: 3.9",
+      "Topic :: System :: Archiving :: Compression"
+    ],
+    "harvested_at": "2026-12-28T10:08:13Z"
+  }
+}

@@ -1,0 +1,14 @@
+--- a/apsw/tests/extratest.py
++++ b/apsw/tests/extratest.py
+@@ -20,7 +20,10 @@
+ class Extra(unittest.TestCase):
+     def setUp(self):
+         self.extras = json.loads(importlib.resources.files(apsw).joinpath("sqlite_extra.json").read_text(encoding="utf8"))
+-        self.verbose: bool = self._outcome.result.showAll
++        # MIGRATION-WORKAROUND: unittest runners expose result.showAll, but
++        # pytest's TestCaseFunction result object does not.  Fall back to False.
++        # verbose only gates debug output, it has no effect on assertions.
++        self.verbose: bool = getattr(self._outcome.result, "showAll", False)
+ 
+     def testLoadExtension(self):
+         db = apsw.Connection(":memory:")

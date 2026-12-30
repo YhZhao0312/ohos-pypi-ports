@@ -1,0 +1,15 @@
+--- a/apsw/tests/aiotest.py
++++ b/apsw/tests/aiotest.py
+@@ -50,7 +50,11 @@
+                 raise Exception(f"Leaked {thread=}")
+ 
+     def setUp(self):
+-        self.verbose = self._outcome.result.showAll
++        # MIGRATION-WORKAROUND: unittest runners expose result.showAll, but
++        # pytest's TestCaseFunction result object does not.  Fall back to False
++        # (the unittest default when not in verbose mode).  verbose only gates
++        # debug output, it has no effect on assertions.
++        self.verbose = getattr(self._outcome.result, "showAll", False)
+         self.active_threads = set(threading.enumerate())
+ 
+     def testOverwrite(self):

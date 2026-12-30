@@ -1,0 +1,75 @@
+--- a/setup.py
++++ b/setup.py
+@@ -303,11 +303,9 @@
+                     self.extract_entry(zipf.read(zi), zi.filename, modtime)
+ 
+             for desc, url, replace in (
+-                (
+-                    "experimental vec1 extension source",
+-                    "https://sqlite.org/vec1/zip/vec1-20260526165101-762865e44d.zip",
+-                    "sqlite3/vec1",
+-                ),
++                # MIGRATION-WORKAROUND: upstream apsw master removed the standalone vec1
++                # fetch because sqlite.org retired the vec1 fossil repo (the old URL now
++                # 301s to an HTML page and fails checksum verification). Mirrored here.
+                 (
+                     "sqlar tool source",
+                     "https://sqlite.org/sqlar/zip/sqlar-src-20180107193712-4824e73896.zip",
+@@ -413,6 +411,26 @@
+             sys.modules["vend"] = vend
+             exec(compile(pathlib.Path("tools/vend.py").read_text("utf8"), "tools/vend.py", "exec"), vend.__dict__)
+             vend.do_build({"extension", "executable"}, True, False)
++
++            # MIGRATION-WORKAROUND: vend.do_build above empties
++            # apsw/sqlite_extra_binaries (except README.md).  Upstream builds
++            # testextension.sqlext out of band via `setup.py
++            # build_test_extension` and runs tests from the project root, but
++            # the migration verification runs the tests against the installed
++            # wheel.  Rebuild it here and place it in the packaged
++            # sqlite_extra_binaries directory so it ships in the wheel and the
++            # tests can load it via apsw.sqlite_extra.path("testextension").
++            # Must happen after do_build's cleanup and before super().run()
++            # (build_py) so package_data picks it up.
++            compiler = ccompiler.new_compiler(verbose=True)
++            customize_compiler(compiler)
++            compiler.add_include_dir("sqlite3")
++            output_dir = "build/testextension"
++            compiler.mkpath(output_dir)
++            objs = compiler.compile(["src/testextension.c"], output_dir=output_dir)
++            compiler.link_shared_object(objs, "testextension.sqlext", output_dir=output_dir)
++            pathlib.Path("apsw/sqlite_extra_binaries").mkdir(parents=True, exist_ok=True)
++            compiler.move_file(f"{output_dir}/testextension.sqlext", "apsw/sqlite_extra_binaries/testextension.so")
+ 
+         # ... because this fills in the manifest
+         super().run()
+@@ -966,6 +984,19 @@
+ depends = [f for f in glob.glob("src/*.[ch]") if f != "src/apsw.c" and "unicode" not in f]
+ 
+ if __name__ == "__main__":
++    # MIGRATION-WORKAROUND: on HarmonyOS, os.posix_spawn (used by
++    # distutils/subprocess for compiler invocations) cannot resolve bare
++    # command names through $PATH when the toolchain lives in
++    # /data/service/hnp/bin, so every distutils compiler spawn fails with
++    # FileNotFoundError while the same command works from a shell.  Resolve
++    # the toolchain to absolute paths up front so vend.do_build (sqlite
++    # extras) and build_test_extension can actually compile.
++    import shutil as _shutil
++
++    for _var, _tool in (("CC", "clang"), ("CXX", "clang++"), ("AR", "llvm-ar"), ("LD", "clang")):
++        _found = _shutil.which(_tool)
++        if _found and not os.path.isabs(os.environ.get(_var, "")):
++            os.environ[_var] = _found
+     os.makedirs("apsw/sqlite_extra_binaries", exist_ok=True)
+     setup(
+         name="apsw",
+@@ -1014,6 +1045,10 @@
+         packages=["apsw", "apsw.tests", "apsw.sqlite_extra_binaries"],
+         package_data={
+             "apsw": ["__init__.pyi", "py.typed", "fts_test_strings", "sqlite_extra.json"],
++            # MIGRATION-WORKAROUND: the PyPI sdist is missing apsw/tests/async_meta.json
++            # (present in the git tag; upstream packaging gap). Ship it so the verifier's
++            # pytest runs of apsw.tests.async_meta have the data file they require.
++            "apsw.tests": ["*.json"],
+             "apsw.sqlite_extra_binaries": ["*"],
+         },
+         cmdclass={

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "port",
+  "name": "acefile",
+  "version": "0.6.14",
+  "platform_tag": "ohos_aarch64",
+  "provides": [
+    "acefile",
+    "acebitstream"
+  ],
+  "source": {
+    "type": "sdist",
+    "url": "https://files.pythonhosted.org/packages/22/9e/76fd1b0759e789ce86a9adcc4c5f3d01aa2bc5125b232b44397a08f0f1cf/acefile-0.6.14.tar.gz",
+    "sha256": "96957fd167136ef5bc1c133fe74da2453229ad19308d6b986cbcc3c76ed5511d"
+  },
+  "release_date": "2026-01-20",
+  "patches": [
+    {
+      "file": "patches/0001-declare-plain-text-description.patch",
+      "sha256": "498476960150d78e403c336509ce4eef8960adfcc58f9b049b6b275ecba8084f",
+      "origin": "downstream",
+      "forwarded": "unknown",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "显式声明长描述为 text/plain，避免构建工具按 reStructuredText 解析。"
+    }
+  ],
+  "requirements": {
+    "build": [
+      "setuptools>=61.0",
+      "wheel"
+    ],
+    "host": [],
+    "run": []
+  },
+  "test": {
+    "commands": [
+      "python tests/test_acefile.py"
+    ]
+  },
+  "migration": {
+    "from_repo": "ohos-pc-tpc-python/acefile",
+    "legacy_status": "built",
+    "legacy_path": "build/manifest.yaml",
+    "migrated_at": "2026-12-28"
+  },
+  "ecosystem": {
+    "name": "python",
+    "backend": "setuptools",
+    "abi": "cp"
+  },
+  "notes": "历史来源：https://gitcode.com/ohos-pc-tpc-python/acefile/pull/1"
+}

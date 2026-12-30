@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "port",
+  "name": "abess",
+  "version": "0.4.11",
+  "platform_tag": "ohos_aarch64",
+  "provides": [
+    "abess",
+    "abess.pybind_cabess"
+  ],
+  "source": {
+    "type": "sdist",
+    "url": "https://files.pythonhosted.org/packages/16/d1/e85186696bdb93fc335f28edb1d0a9ee1e4a47da65df55427ba116ad0a81/abess-0.4.11.tar.gz",
+    "sha256": "bcd237cfaa51dc1593484b2b2c15bf621524291a59c628d8ea6bbd11a09f74a6"
+  },
+  "release_date": "2026-03-04",
+  "requires_runtime": ">=3.6",
+  "patches": [
+    {
+      "file": "patches/0001-ohos-cmake.patch",
+      "sha256": "8b63a9dd690d54c41c49342a8f5d9349a4d3fdd4a32d431477fc09b8a5d33ef1",
+      "origin": "downstream",
+      "forwarded": "not-needed",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "交叉构建使用 SDK C++17 工具链、目标 Python 头文件和扩展后缀，静态链接 libc++ 和 OpenMP，避免混用宿主 Python 和设备路径；宿主不强制本机 AVX/FMA。"
+    }
+  ],
+  "requirements": {
+    "build": [
+      "setuptools>=42",
+      "wheel",
+      "pybind11>=2.8.0,<3; python_version < '3.14'",
+      "pybind11>=3.0.0; python_version >= '3.14'",
+      "cmake>=3.12,<4",
+      "packaging>=22",
+      "numpy>=1.20"
+    ],
+    "host": [],
+    "run": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "scikit-learn>=0.24"
+    ]
+  },
+  "test": {
+    "commands": [
+      "python tests/test_abess.py"
+    ]
+  },
+  "migration": {
+    "from_repo": "ohos-pc-tpc-python/abess",
+    "legacy_status": "built",
+    "legacy_path": "build/manifest.yaml",
+    "migrated_at": "2026-12-29"
+  },
+  "ecosystem": {
+    "name": "python",
+    "backend": "setuptools",
+    "abi": "cp",
+    "env": {
+      "CXXFLAGS": "-fPIC -O2",
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2"
+    }
+  },
+  "notes": "历史来源：https://gitcode.com/ohos-pc-tpc-python/abess/pull/1.diff。旧清单为鸿蒙原生 setuptools 构建，无补丁和额外 configure 参数；sdist 摘要一致。build_ext 调用 CMake，Eigen 和 Spectra 随源码提供，pybind11 取自构建环境，无需动态下载。旧脚本的设备绝对路径、显式 libpython 和随包 libomp 不直接复用：交叉分支使用 SDK 静态 OpenMP，Python 符号由加载扩展的解释器解析。历史 built 不代表本次真机验证。"
+}

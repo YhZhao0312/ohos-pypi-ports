@@ -1,0 +1,11 @@
+--- a/apsw/sqlite_extra.json
++++ b/apsw/sqlite_extra.json
+@@ -1,4 +1,8 @@
+ {
++    "testextension": {
++        "description": "Test extension for verifying loadable extension APIs (built by setup.py build_test_extension)",
++        "type": "extension"
++    },
+     "amatch": {
+         "description": "Approximate matches virtual table",
+         "type": "extension"

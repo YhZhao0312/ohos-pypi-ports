@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "port",
+  "name": "aiohttp",
+  "version": "3.13.1",
+  "requires_runtime": ">=3.9",
+  "platform_tag": "ohos_aarch64",
+  "provides": [
+    "aiohttp",
+    "aiohttp._http_parser",
+    "aiohttp._http_writer",
+    "aiohttp._websocket.mask",
+    "aiohttp._websocket.reader_c"
+  ],
+  "source": {
+    "type": "sdist",
+    "url": "https://files.pythonhosted.org/packages/ba/fa/3ae643cd525cf6844d3dc810481e5748107368eb49563c15a5fb9f680750/aiohttp-3.13.1.tar.gz",
+    "sha256": "4b7ee9c355015813a6aa085170b96ec22315dabc3d866fd77d147927000e9464"
+  },
+  "release_date": "2025-10-17",
+  "patches": [],
+  "requirements": {
+    "build": [
+      "pkgconfig",
+      "setuptools>=67.0",
+      "wheel"
+    ],
+    "host": [],
+    "run": [
+      "aiohappyeyeballs>=2.5.0",
+      "aiosignal>=1.4.0",
+      "async-timeout<6.0,>=4.0; python_version < \"3.11\"",
+      "attrs>=17.3.0",
+      "frozenlist>=1.1.1",
+      "multidict<7.0,>=4.5",
+      "propcache>=0.2.0",
+      "yarl<2.0,>=1.17.0"
+    ]
+  },
+  "test": {
+    "commands": [
+      "python tests/test_aiohttp.py"
+    ],
+    "requires": [],
+    "timeout_sec": 60
+  },
+  "notes": "迁移自 https://gitcode.com/ohos-pc-tpc-python/aiohttp/pull/2.diff。使用 PyPI sdist 自带的 C 源码和 llhttp 原生编译，按原清单从 v3.13.1 标签归档补入 29 个文件，不替换 vendor/llhttp。",
+  "migration": {
+    "from_repo": "ohos-pc-tpc-python/aiohttp",
+    "legacy_status": "built",
+    "legacy_path": "build/manifest.yaml",
+    "migrated_at": "2026-12-28"
+  },
+  "ecosystem": {
+    "name": "python",
+    "backend": "setuptools",
+    "env": {
+      "AIOHTTP_NO_EXTENSIONS": "",
+      "AIOHTTP_USE_SYSTEM_DEPS": ""
+    },
+    "abi": "cp"
+  }
+}

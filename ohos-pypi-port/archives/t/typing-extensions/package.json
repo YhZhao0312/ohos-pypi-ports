@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "package",
+  "name": "typing-extensions",
+  "category": "dev-test",
+  "category_source": "auto",
+  "topics": [],
+  "role": [
+    "library"
+  ],
+  "interface": [
+    "library"
+  ],
+  "languages": [
+    "python"
+  ],
+  "taxonomy_version": 1,
+  "upstream": {
+    "registry_url": "https://pypi.org/project/typing-extensions/",
+    "homepage": "https://github.com/python/typing_extensions",
+    "source_repo": "https://github.com/python/typing_extensions",
+    "summary": "Backported and Experimental Type Hints for Python 3.9+",
+    "license": "PSF-2.0",
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Environment :: Console",
+      "Intended Audience :: Developers",
+      "Operating System :: OS Independent",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3 :: Only",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15",
+      "Programming Language :: Python :: 3.9",
+      "Topic :: Software Development"
+    ],
+    "harvested_at": "2026-12-28T13:56:20Z"
+  }
+}

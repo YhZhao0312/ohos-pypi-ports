@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "kind": "port",
+  "name": "apsw",
+  "version": "3.53.4.0",
+  "requires_runtime": ">=3.10",
+  "platform_tag": "ohos_aarch64",
+  "provides": [
+    "apsw",
+    "apsw.sqlite_extra"
+  ],
+  "source": {
+    "type": "sdist",
+    "url": "https://files.pythonhosted.org/packages/3b/a3/404d93429ad78385158b277ddd4929137eb279b047d892c24b8d75237119/apsw-3.53.4.0.tar.gz",
+    "sha256": "4250fab667cc41c55170028ab095a9d4a4ae66363f4bc0720771c20519702625"
+  },
+  "release_date": "2026-07-26",
+  "patches": [
+    {
+      "file": "patches/0001-register-test-extension.patch",
+      "sha256": "e8b629285b48718a56ac358cf1708e3740376922eb001bda18494788f8f8d0b8",
+      "origin": "downstream",
+      "forwarded": "unknown",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "在 sqlite_extra.json 中登记 testextension，使安装后的扩展可按名称加载。"
+    },
+    {
+      "file": "patches/0002-installed-wheel-tests.patch",
+      "sha256": "a93bc98fea1c02c140ea1f56eaaf390cb6be810d6acd9521f133c8c98a77ca4e",
+      "origin": "downstream",
+      "forwarded": "unknown",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "在子进程中验证异常钩子，避免测试框架拦截，并从已安装的包中定位测试扩展。"
+    },
+    {
+      "file": "patches/0003-aio-test-verbosity.patch",
+      "sha256": "4813ec369e242aa4995b90c000880fbb4c0a810a7fa7e932d37e59b6566e8c53",
+      "origin": "downstream",
+      "forwarded": "unknown",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "异步测试兼容不提供 unittest 的 showAll 属性的测试运行器。"
+    },
+    {
+      "file": "patches/0004-extra-test-verbosity.patch",
+      "sha256": "ac20f8e7f5ccd9071d808577e6cc29a7c88e1413027be194e199b08ae63138fe",
+      "origin": "downstream",
+      "forwarded": "unknown",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "扩展测试在运行器缺少 showAll 时默认关闭详细输出。"
+    },
+    {
+      "file": "patches/0005-fork-checker-cleanup.patch",
+      "sha256": "78c058ceacea68ea3e95c47d4df5b10b304e57994cb1555b1d7f3b62a4433b08",
+      "origin": "downstream",
+      "forwarded": "unknown",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "安装 fork 检查器前关闭同一进程中其他测试遗留的连接，确保 SQLite 可以重新初始化。"
+    },
+    {
+      "file": "patches/0006-fts-score-ties.patch",
+      "sha256": "e6432e91e4fa9bdcd1480942c341755092d6cdcc06e4cafd91e8b8bdf8b96e89",
+      "origin": "downstream",
+      "forwarded": "unknown",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "容忍 AArch64 浮点舍入导致的全文检索同分项换序，分别检查得分序列与行号集合。"
+    },
+    {
+      "file": "patches/0007-remove-vec1-checksums.patch",
+      "sha256": "2963ae81f1e3da9d33950e71f5e91f8e1e42cb46ecc627e34bb32f8d308bdc6f",
+      "origin": "downstream",
+      "forwarded": "unknown",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "移除已停用的独立 vec1 下载地址及校验记录，与构建脚本中的取源清单保持一致。"
+    },
+    {
+      "file": "patches/0008-ohos-build-and-package-data.patch",
+      "sha256": "5198460c63ad66cda9c964790c2ba7062e0057a069227c5bb8e43cc4799001ce",
+      "origin": "downstream",
+      "forwarded": "unknown",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "跳过已停用的独立 vec1 下载，解析鸿蒙工具链绝对路径，并将编译的测试扩展和异步测试元数据装入 wheel。"
+    },
+    {
+      "file": "patches/0009-cross-compiler-probe.patch",
+      "sha256": "6952b50bbeb9f4d77fb1acf316a8a306e0351ca3fbdfaeb476cabf9fb5dd9b9b",
+      "origin": "downstream",
+      "forwarded": "no",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "按历史 OHOS wheel 清单，在交叉构建入口跳过 vend 的编译器探测及可选扩展和工具构建，保留 0008 单独构建的 testextension.so；非交叉构建仍调用 vend。"
+    },
+    {
+      "file": "patches/0010-ohos-sqlar-and-configure.patch",
+      "sha256": "d9f10ccb59acc4e8bb3ea3c68b40adc0fe8f5e3ad39bba4b5d6d758f8328e9a7",
+      "origin": "downstream",
+      "forwarded": "no",
+      "applied_upstream": null,
+      "bug": null,
+      "description": "交叉编译时跳过 SQLite configure；非交叉构建优先使用环境中的编译和链接参数。目标不构建 SQLAR 工具，无需替换 getpass。"
+    }
+  ],
+  "requirements": {
+    "build": [
+      "setuptools>=77.0.1",
+      "wheel"
+    ],
+    "host": [],
+    "run": []
+  },
+  "test": {
+    "commands": [
+      "python tests/test_apsw.py"
+    ]
+  },
+  "migration": {
+    "from_repo": "ohos-pc-tpc-python/apsw",
+    "legacy_status": "built",
+    "legacy_path": "build/manifest.yaml",
+    "migrated_at": "2026-12-28"
+  },
+  "ecosystem": {
+    "name": "python",
+    "backend": "setuptools",
+    "env": {
+      "CFLAGS": "-fPIC -O2",
+      "CXXFLAGS": "-fPIC -O2"
+    },
+    "abi": "cp"
+  },
+  "notes": "历史来源：https://gitcode.com/ohos-pc-tpc-python/apsw/pull/1（0245b264029acc57d726353facfb6cc013ff6166）。构建时将 XDG_CACHE_HOME 设为资源根目录。apsw-setup 下的文件名为上游 URL 的 SHA256 前 16 位，复制时须更新修改时间，缓存有效期为 7 天。除旧脚本预置的三个 ZIP 外，setup.py 还会获取 sqlite-autoconf，其摘要取自 sdist 的 checksums。"
+}

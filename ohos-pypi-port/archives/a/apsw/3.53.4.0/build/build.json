@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "resources": {
+    "sqlite-src": {
+      "type": "archive",
+      "url": "https://sqlite.org/2026/sqlite-src-3530400.zip",
+      "sha256": "d18fa15aec74d8c17e1463f861095adc01b5ad190256acb4f91d22f0368d232b"
+    },
+    "sqlar": {
+      "type": "archive",
+      "url": "https://sqlite.org/sqlar/zip/sqlar-src-20180107193712-4824e73896.zip",
+      "sha256": "63bc4b3459fd00498f161d87d8b4516a581278da900001af183486458396806c"
+    },
+    "zlib": {
+      "type": "archive",
+      "url": "https://github.com/madler/zlib/releases/download/v1.3.2/zlib132.zip",
+      "sha256": "e8bf55f3017aa181690990cb58a994e77885da140609fc8f94abe9b65d2cae28"
+    },
+    "sqlite-autoconf": {
+      "type": "archive",
+      "url": "https://sqlite.org/2026/sqlite-autoconf-3530400.tar.gz",
+      "sha256": "0e9483900e92cd5de8fd48d16bf9200145a61f7fd5be542a5ac81d8a9516eb9c"
+    },
+    "tests-init": {
+      "type": "file",
+      "url": "https://raw.gitcode.com/ohos-pc-tpc-python/apsw/raw/0245b264029acc57d726353facfb6cc013ff6166/sources/original-apsw-tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "async-meta": {
+      "type": "file",
+      "url": "https://raw.gitcode.com/ohos-pc-tpc-python/apsw/raw/0245b264029acc57d726353facfb6cc013ff6166/sources/original-apsw-tests/async_meta.json",
+      "sha256": "dbec83ddfe15b96eef8dc987e6c1e770d6fb97ae2a6d952bfc40cbc03ee109c9"
+    }
+  },
+  "prepare": [
+    {
+      "action": "copy",
+      "resource": "sqlite-src",
+      "target": "resources",
+      "destination": "apsw-setup/cf905d1e5f20c941"
+    },
+    {
+      "action": "copy",
+      "resource": "sqlar",
+      "target": "resources",
+      "destination": "apsw-setup/3a1cbbbc7e069487"
+    },
+    {
+      "action": "copy",
+      "resource": "zlib",
+      "target": "resources",
+      "destination": "apsw-setup/e2639c577603ce82"
+    },
+    {
+      "action": "copy",
+      "resource": "sqlite-autoconf",
+      "target": "resources",
+      "destination": "apsw-setup/36a59966db2c379e"
+    },
+    {
+      "action": "copy",
+      "resource": "tests-init",
+      "target": "source",
+      "destination": "apsw/tests/__init__.py"
+    },
+    {
+      "action": "copy",
+      "resource": "async-meta",
+      "target": "source",
+      "destination": "apsw/tests/async_meta.json"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "package",
+  "name": "arc4",
+  "category": "security",
+  "category_source": "manual",
+  "topics": [
+    "cryptography"
+  ],
+  "role": [
+    "library"
+  ],
+  "interface": [
+    "library"
+  ],
+  "languages": [
+    "c",
+    "python"
+  ],
+  "taxonomy_version": 1,
+  "notes": "按上游 PyPI 分类 Topic :: Security :: Cryptography 归类。此扩展仅用于旧接口兼容，不建议在新系统中使用 RC4。",
+  "upstream": {
+    "registry_url": "https://pypi.org/project/arc4/",
+    "homepage": "https://github.com/manicmaniac/arc4",
+    "source_repo": "https://github.com/manicmaniac/arc4",
+    "summary": "A small and insanely fast ARCFOUR (RC4) cipher implementation of Python",
+    "license": "MIT",
+    "classifiers": [
+      "Development Status :: 4 - Beta",
+      "License :: OSI Approved :: MIT License",
+      "Operating System :: OS Independent",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.9",
+      "Programming Language :: Python :: Implementation :: CPython",
+      "Programming Language :: Python :: Implementation :: PyPy",
+      "Topic :: Security :: Cryptography"
+    ],
+    "harvested_at": "2026-12-29T00:55:45Z"
+  }
+}

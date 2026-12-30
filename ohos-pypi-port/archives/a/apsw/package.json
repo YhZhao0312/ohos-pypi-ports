@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "package",
+  "name": "apsw",
+  "category": "database",
+  "category_source": "manual",
+  "topics": [
+    "database-driver"
+  ],
+  "role": [
+    "library"
+  ],
+  "interface": [
+    "library",
+    "cli"
+  ],
+  "audience": [
+    "Developers"
+  ],
+  "languages": [
+    "c",
+    "python"
+  ],
+  "keywords": [
+    "database",
+    "sqlite"
+  ],
+  "taxonomy_version": 1,
+  "notes": "APSW 为 Python 提供 SQLite C API 绑定和命令行工具，按数据库驱动分类。",
+  "upstream": {
+    "registry_url": "https://pypi.org/project/apsw/",
+    "homepage": "https://github.com/rogerbinns/apsw",
+    "source_repo": "https://github.com/rogerbinns/apsw",
+    "summary": "Another Python SQLite Wrapper",
+    "license": "any-OSI",
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Framework :: AnyIO",
+      "Framework :: AsyncIO",
+      "Framework :: Trio",
+      "Intended Audience :: Developers",
+      "Programming Language :: C",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: Implementation :: CPython",
+      "Topic :: Database :: Front-Ends",
+      "Typing :: Typed"
+    ],
+    "harvested_at": "2026-12-28T10:13:35Z"
+  }
+}

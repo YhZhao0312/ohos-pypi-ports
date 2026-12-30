@@ -1,0 +1,10 @@
+--- a/setup.py
++++ b/setup.py
+@@ -26,6 +26,7 @@
+         version=acefile.__version__,
+         description=title,
+         long_description=desc,
++        long_description_content_type='text/plain',
+         url=acefile.__url__,
+         author=acefile.__author__,
+         author_email=acefile.__email__,

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "package",
+  "name": "numpy",
+  "category": "data-science",
+  "category_source": "manual",
+  "topics": [
+    "numerical-computing"
+  ],
+  "role": [
+    "library"
+  ],
+  "interface": [
+    "library"
+  ],
+  "languages": [
+    "c",
+    "c++",
+    "cython",
+    "python"
+  ],
+  "taxonomy_version": 1,
+  "notes": "NumPy 提供多维数组、通用函数和线性代数运算，归入数值计算。",
+  "upstream": {
+    "registry_url": "https://pypi.org/project/numpy/",
+    "homepage": "https://numpy.org",
+    "source_repo": "https://github.com/numpy/numpy",
+    "summary": "Fundamental package for array computing in Python",
+    "license": "BSD-3-Clause",
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "License :: OSI Approved :: BSD License",
+      "Programming Language :: C",
+      "Programming Language :: Python :: 3.12",
+      "Topic :: Scientific/Engineering"
+    ],
+    "harvested_at": "2026-12-29T01:17:54Z"
+  }
+}

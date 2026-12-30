@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "package",
+  "name": "abess",
+  "category": "ai-ml",
+  "category_source": "manual",
+  "topics": [
+    "machine-learning"
+  ],
+  "role": [
+    "library"
+  ],
+  "interface": [
+    "library"
+  ],
+  "languages": [
+    "c++",
+    "python"
+  ],
+  "taxonomy_version": 1,
+  "notes": "以最佳子集选择实现稀疏回归和特征选择。",
+  "upstream": {
+    "registry_url": "https://pypi.org/project/abess/",
+    "homepage": "https://abess.readthedocs.io",
+    "source_repo": "https://github.com/abess-team/abess",
+    "summary": "abess: Fast Best Subset Selection",
+    "license": "GPL-3",
+    "classifiers": [
+      "Intended Audience :: Developers",
+      "Intended Audience :: Science/Research",
+      "Operating System :: MacOS",
+      "Operating System :: Microsoft :: Windows",
+      "Operating System :: POSIX :: Linux",
+      "Programming Language :: C++",
+      "Programming Language :: Python",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.6",
+      "Programming Language :: Python :: 3.7",
+      "Programming Language :: Python :: 3.8",
+      "Programming Language :: Python :: 3.9",
+      "Topic :: Scientific/Engineering",
+      "Topic :: Scientific/Engineering :: Artificial Intelligence",
+      "Topic :: Scientific/Engineering :: Mathematics",
+      "Topic :: Software Development"
+    ],
+    "harvested_at": "2026-12-29T00:55:31Z"
+  }
+}

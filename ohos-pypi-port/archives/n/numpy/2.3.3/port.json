@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "port",
+  "name": "numpy",
+  "version": "2.3.3",
+  "platform_tag": "ohos_aarch64",
+  "requires_runtime": ">=3.11",
+  "provides": [
+    "numpy",
+    "numpy._core._multiarray_umath",
+    "numpy.linalg._umath_linalg"
+  ],
+  "source": {
+    "type": "sdist",
+    "url": "https://files.pythonhosted.org/packages/d0/19/95b3d357407220ed24c139018d2518fab0a61a948e68286a25f1a4d049ff/numpy-2.3.3.tar.gz",
+    "sha256": "ddc7c39727ba62b80dfdbedf400d1c10ddfa8eefbd7ec8dcb118be8b56d31029"
+  },
+  "release_date": "2025-09-09",
+  "patches": [],
+  "requirements": {
+    "build": [
+      "meson-python>=0.15.0",
+      "Cython>=3.0.6"
+    ],
+    "host": [
+      "openblas/0.3.34"
+    ],
+    "run": []
+  },
+  "test": {
+    "commands": [
+      "python tests/test_numpy.py"
+    ]
+  },
+  "migration": {
+    "from_repo": "ohos-pc-tpc-python/numpy",
+    "legacy_status": "built",
+    "legacy_path": "build/manifest.yaml",
+    "migrated_at": "2026-12-29"
+  },
+  "ecosystem": {
+    "name": "python",
+    "backend": "meson-python",
+    "abi": "cp"
+  },
+  "blockers": [
+    {
+      "reason": "尚未接入旧清单固定的 Conan OpenBLAS 原生依赖，需核实 OHOS 目标库、BLAS 别名与运行时链接。",
+      "upstream_issue": null
+    },
+    {
+      "reason": "旧脚本为原生构建配置 native.ini 中的 Cython，并依据 sources/numpy-build-provenance.json 还原生成配置。尚未将这些步骤转换为可验证的 Meson 交叉配置。",
+      "upstream_issue": null
+    }
+  ],
+  "notes": "历史来源：https://gitcode.com/ohos-pc-tpc-python/numpy/pull/1.diff 。2.3.3 的 sdist 与历史摘要一致，无源码补丁。pyproject.toml 指定 mesonpy 和 vendored-meson/meson/meson.py。built 仅指历史记录，不代表本配方已构建。 历史 Conan 引用：openblas/0.3.34#84bc6f3e3867a526b450df9520f0026f。"
+}

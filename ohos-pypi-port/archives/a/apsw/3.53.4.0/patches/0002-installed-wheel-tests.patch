@@ -1,0 +1,72 @@
+--- a/apsw/tests/__main__.py
++++ b/apsw/tests/__main__.py
+@@ -5810,21 +5810,41 @@
+         # Normal excepthook
+         self.assertRaisesUnraisable(apsw.ReadOnlyError, unraise)
+         # excepthook with error to check PyErr_Display is called
+-        xx = sys.excepthook
+-        yy = sys.stderr
+-        sys.stderr = open(TESTFILEPREFIX + "errout.txt", "wt", encoding="utf8")
+-
+-        def ehook(blah):
+-            1 / 0
+-
+-        sys.excepthook = ehook
+-        unraise()
+-        sys.stderr.close()
++        # MIGRATION-WORKAROUND: pytest installs its own unraisable/excepthook
++        # capture (PytestUnraisableExceptionWarning) that intercepts the
++        # unraisable before our swapped hooks see it, so the in-process
++        # variant of this check cannot work under pytest.  Run the same
++        # scenario in a fresh interpreter where apsw's writeunraisable
++        # reaches sys.excepthook / sys.stderr as designed.
++        import subprocess
++
++        code = (
++            "import sys, gc, apsw\n"
++            "TP = sys.argv[1]\n"
++            "def unraise():\n"
++            "    db = apsw.Connection(':memory:')\n"
++            "    rowid = next(db.cursor().execute(\"create table foo(x); insert into foo values(x'aabbccdd'); select rowid from foo\"))[0]\n"
++            "    blob = db.blob_open('main', 'foo', 'x', rowid, False)\n"
++            "    try:\n"
++            "        blob.write(b'badd')\n"
++            "    except apsw.ReadOnlyError:\n"
++            "        pass\n"
++            "    del db\n"
++            "    del blob\n"
++            "    gc.collect()\n"
++            "sys.stderr = open(TP + 'errout.txt', 'wt', encoding='utf8')\n"
++            "def ehook(blah):\n"
++            "    1 / 0\n"
++            "sys.excepthook = ehook\n"
++            "unraise()\n"
++            "sys.stderr.close()\n"
++        )
++        child_env = dict(os.environ)
++        child_env["PYTHONPATH"] = os.pathsep.join(p for p in sys.path if "site-packages" in p or "dist-packages" in p)
++        subprocess.run([sys.executable, "-c", code, TESTFILEPREFIX], check=True, timeout=60, env=child_env)
+         v = open(TESTFILEPREFIX + "errout.txt", "rt", encoding="utf8").read()
+         deletefile(TESTFILEPREFIX + "errout.txt")
+         self.assertTrue(len(v))
+-        sys.excepthook = xx
+-        sys.stderr = yy
+ 
+     def testStatementCache(self, scsize=17):
+         "Verify statement cache integrity"
+@@ -10245,6 +10265,15 @@
+     LOADEXTENSIONFILENAME = "./testextension.sqlext"
+ else:
+     LOADEXTENSIONFILENAME = "testextension.sqlext"
++# MIGRATION-WORKAROUND: upstream builds testextension.sqlext out of band with
++# `setup.py build_test_extension` and runs tests from the project root.  In the
++# migration environment the tests run against the installed wheel, so resolve
++# the extension from the packaged sqlite_extra_binaries directory instead (an
++# absolute path also satisfies the "directory must be specified" note above).
++try:
++    LOADEXTENSIONFILENAME = apsw.sqlite_extra.path("testextension")
++except Exception:
++    pass
+ 
+ MEMLEAKITERATIONS = 123
+ PROFILESTEPS = 250000

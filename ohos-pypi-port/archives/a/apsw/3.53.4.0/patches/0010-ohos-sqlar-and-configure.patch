@@ -1,0 +1,17 @@
+--- a/setup.py
++++ b/setup.py
+@@ -349,11 +349,12 @@
+                     assert info.mode & 0o777 == info.mode
+                     self.extract_entry(tarf.extractfile(info).read(), info.name, info.mtime, info.mode)
+ 
+-            if sys.platform != "win32":
++            # Native configure probes must not import host features into OHOS.
++            if sys.platform != "win32" and os.environ.get("OHOS_CROSS_COMPILE") != "1":
+                 write("    Running configure to work out SQLite compilation flags")
+                 env = os.environ.copy()
+                 for v in "CC", "CFLAGS", "LDFLAGS":
+-                    val = sysconfig.get_config_var(v)
++                    val = os.environ.get(v) or sysconfig.get_config_var(v)
+                     if val:
+                         env[v] = val
+                 # configure failing to run is ignored - this happens with

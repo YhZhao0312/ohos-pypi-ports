@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "port",
+  "name": "orjson",
+  "version": "3.13.0",
+  "requires_runtime": ">=3.10",
+  "platform_tag": "ohos_aarch64",
+  "provides": [
+    "orjson",
+    "orjson.orjson"
+  ],
+  "source": {
+    "type": "sdist",
+    "url": "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz",
+    "sha256": "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
+  },
+  "release_date": "2026-10-07",
+  "patches": [],
+  "requirements": {
+    "build": [
+      "maturin>=1,<2"
+    ],
+    "host": [],
+    "run": []
+  },
+  "test": {
+    "commands": [
+      "python tests/test_orjson.py"
+    ],
+    "timeout_sec": 60
+  },
+  "migration": {
+    "from_repo": "ohos-pc-tpc-python/orjson",
+    "legacy_status": "built",
+    "legacy_path": "build/manifest.yaml",
+    "migrated_at": "2026-12-29"
+  },
+  "ecosystem": {
+    "name": "python",
+    "backend": "maturin",
+    "abi": "cp",
+    "env": {
+      "CARGO_NET_OFFLINE": "true"
+    },
+    "config_settings": {
+      "build-args": "--frozen"
+    }
+  },
+  "notes": "历史来源：https://gitcode.com/ohos-pc-tpc-python/orjson/pull/6（#5 为 3.11.9）。#6 的 sdist 摘要与 PyPI 一致，无源码补丁。上游要求 Rust >=1.95 和 C 编译器；Cargo.lock 锁定的 22 个外部依赖由 .cargo/config.toml 指向随包的 include/cargo。旧配方在鸿蒙原生环境使用 Rust/Cargo 1.95.0、maturin 1.14.1 并修正平台标签；本配方按 pyproject.toml 声明构建依赖，不复用旧环境的 Meson、冻结工具或标签改写，不代表已在鸿蒙验证。"
+}

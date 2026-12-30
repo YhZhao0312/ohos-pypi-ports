@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "package",
+  "name": "aiocsv",
+  "category": "data-science",
+  "category_source": "manual",
+  "topics": [
+    "data-processing"
+  ],
+  "role": [
+    "library"
+  ],
+  "interface": [
+    "library"
+  ],
+  "languages": [
+    "c",
+    "python"
+  ],
+  "taxonomy_version": 1,
+  "notes": "异步读写 CSV，归入数据处理。",
+  "upstream": {
+    "registry_url": "https://pypi.org/project/aiocsv/",
+    "homepage": "https://github.com/MKuranowski/aiocsv",
+    "source_repo": "https://github.com/MKuranowski/aiocsv",
+    "summary": null,
+    "license": "MIT",
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Framework :: AsyncIO",
+      "License :: OSI Approved :: MIT License",
+      "Programming Language :: Python :: 3 :: Only"
+    ],
+    "harvested_at": "2026-12-28T10:08:13Z"
+  }
+}

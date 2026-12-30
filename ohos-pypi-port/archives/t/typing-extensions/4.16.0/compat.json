@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "compat",
+  "name": "typing-extensions",
+  "version": "4.16.0",
+  "requires_runtime": ">=3.9",
+  "provides": [
+    "typing_extensions"
+  ],
+  "source": {
+    "artifacts": [
+      {
+        "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+      }
+    ]
+  },
+  "test": {
+    "commands": [
+      "python tests/test_typing_extensions.py"
+    ],
+    "timeout_sec": 60
+  },
+  "notes": "直接安装上游纯 Python wheel，仅用于宿主验证，未在鸿蒙设备上验证。",
+  "ecosystem": {
+    "name": "python",
+    "install": "wheel"
+  }
+}

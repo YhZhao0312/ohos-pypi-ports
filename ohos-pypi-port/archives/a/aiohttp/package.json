@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "package",
+  "name": "aiohttp",
+  "category": "web-network",
+  "category_source": "manual",
+  "topics": [
+    "http-client",
+    "web-framework",
+    "web-server"
+  ],
+  "role": [
+    "framework",
+    "library"
+  ],
+  "interface": [
+    "library"
+  ],
+  "audience": [
+    "Developers"
+  ],
+  "languages": [
+    "c",
+    "cython",
+    "python"
+  ],
+  "taxonomy_version": 1,
+  "notes": "aiohttp 同时提供异步 HTTP 客户端和 Web 服务器框架，因此归入网络与 Web 类别。",
+  "upstream": {
+    "registry_url": "https://pypi.org/project/aiohttp/",
+    "homepage": "https://github.com/aio-libs/aiohttp",
+    "source_repo": "https://github.com/aio-libs/aiohttp",
+    "summary": "Async http client/server framework (asyncio)",
+    "license": "Apache-2.0 AND MIT",
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Framework :: AsyncIO",
+      "Intended Audience :: Developers",
+      "Operating System :: MacOS :: MacOS X",
+      "Operating System :: Microsoft :: Windows",
+      "Operating System :: POSIX",
+      "Programming Language :: Python",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.9",
+      "Topic :: Internet :: WWW/HTTP"
+    ],
+    "harvested_at": "2026-12-28T10:32:15Z"
+  }
+}
